@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>พระมหาปริตร — บทสวดและคำแปล</title>
+  <meta name="description" content="เว็บไซต์ศึกษาพระมหาปริตร ทั้ง ๓๔ บท พร้อมการแปลคำต่อคำ ไวยากรณ์บาลี และการเข้ารหัสสีตามหน้าที่ของคำในประโยค">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="color-mode-role">
+
+  <header class="app-header">
+    <button class="menu-btn" id="menuBtn" aria-label="เปิดเมนู">☰</button>
+
+    <a href="#section-11" class="brand" title="หน้าหลัก">
+      <span class="brand-mark">ป</span>
+      <span class="brand-title">พระมหาปริตร</span>
+      <span class="brand-sub">บทสวดและคำแปล</span>
+    </a>
+
+    <div class="controls">
+      <div class="ctl-group" data-control="colorMode" role="group" aria-label="โหมดสี">
+        <span class="ctl-label">สี</span>
+        <button class="ctl-btn" data-value="role" type="button">A · หน้าที่</button>
+        <button class="ctl-btn" data-value="vibhatti" type="button">B · วิภัตติ</button>
+        <button class="ctl-btn" data-value="off" type="button">ปิด</button>
+      </div>
+
+      <div class="ctl-group" role="group" aria-label="ขนาดอักษร">
+        <button class="ctl-btn" id="fontMinus" type="button" aria-label="ลดอักษร">ก-</button>
+        <button class="ctl-btn" id="fontPlus" type="button" aria-label="เพิ่มอักษร">ก+</button>
+      </div>
+
+      <button class="ctl-icon" id="translationToggle" type="button" title="แสดงคำแปลของฉัน / ต้นฉบับ" aria-label="สลับคำแปล">✎</button>
+      <button class="ctl-icon" id="searchBtn" type="button" title="ค้นหา (Ctrl/Cmd+K)" aria-label="ค้นหา">⌕</button>
+      <button class="ctl-icon" id="bookmarksBtn" type="button" title="คำที่บุ๊คมาร์ก" aria-label="บุ๊คมาร์ก">★</button>
+      <button class="ctl-icon" id="darkBtn" type="button" title="โหมดมืด/สว่าง" aria-label="สลับโหมด">☾</button>
+    </div>
+  </header>
+
+  <div class="legend-bar" id="legendBar" aria-label="รหัสสี"></div>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-search">
+        <input type="search" id="sidebarSearch" placeholder="ค้นหาบท..." aria-label="ค้นหาบทในแถบข้าง">
+      </div>
+      <nav id="sectionList" aria-label="รายการบท"></nav>
+    </aside>
+
+    <main class="app-main" id="sectionContent" role="main"></main>
+  </div>
+
+  <div class="word-popup" id="wordPopup" role="dialog" aria-label="ข้อมูลคำบาลี"></div>
+
+  <div class="modal-backdrop" id="searchModal" role="dialog" aria-label="ค้นหา">
+    <div class="modal">
+      <div class="modal-input">
+        <input type="search" id="searchInput" placeholder="ค้นหา บทสวด · คำบาลี · ความหมาย..." autocomplete="off">
+      </div>
+      <div class="modal-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <aside class="drawer" id="bookmarksDrawer" aria-label="คำที่บุ๊คมาร์ก">
+    <div class="drawer-head">
+      <h3>คำที่บุ๊คมาร์ก</h3>
+      <button class="close" type="button" aria-label="ปิด">✕</button>
+    </div>
+    <div class="drawer-body" id="bookmarksBody"></div>
+  </aside>
+
+  <footer class="app-footer">
+    <p class="quote">"จิตฺตํ ทนฺตํ สุขาวหํ"</p>
+    <p>จิตที่ฝึกดีแล้ว นำมาซึ่งความสุข</p>
+    <p style="margin-top:14px; opacity:0.7; font-size:12px">พระมหาปริตร — สื่อการศึกษาเชิงโต้ตอบ · พิจารณาธรรมด้วยใจสงบ</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/word-data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/bookmarks.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
